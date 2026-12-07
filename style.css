@@ -17,8 +17,11 @@ h1{font-size:clamp(5rem,8.7vw,10rem)}h2{font-size:clamp(3.45rem,5.9vw,6.9rem)}em
 .button,.header-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:.92rem;font-weight:650;line-height:1.25;min-height:52px;padding:13px 24px;border-radius:30px;transition:transform .25s,background .25s,box-shadow .25s}
 .button svg,.service-list svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .button.gold{background:linear-gradient(110deg,#eacfa1,#cfaa70);box-shadow:inset 0 1px 0 #fff6,0 4px 22px #0003;color:#211b13}.button:hover,.header-cta:hover{transform:translateY(-2px);box-shadow:0 5px 25px #b68a5629}.button:active,.header-cta:active{transform:translateY(1px)}
-.skip{position:fixed;z-index:120;left:12px;top:8px;padding:8px 16px;background:var(--paper);color:var(--ink);transform:translateY(-180%)}.skip:focus{transform:none}
-.symbols{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.whatsapp-float{position:fixed;z-index:29;right:clamp(18px,3.2vw,44px);bottom:clamp(18px,3.2vw,36px);width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 5px 22px #0008,0 0 0 1px #ffffff30;transition:transform .22s,box-shadow .22s}
+.whatsapp-float svg{width:34px;height:34px;fill:currentColor}
+.whatsapp-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 26px #0009,0 0 0 2px #ffffff55}
+.whatsapp-float:active{transform:translateY(1px) scale(.98)}
+.skip{position:fixed;z-index:120;left:12px;top:8px;padding:8px 16px;background:var(--paper);color:var(--ink);transform:translateY(-180%)}.skip:focus{transform:none}.symbols{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .header{position:fixed;inset:0 0 auto;z-index:30;background:rgba(14,15,13,.92);border-bottom:1px solid #cbb08340;backdrop-filter:blur(15px)}
 .nav-shell{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0;line-height:1}.brand img{width:36px;height:44px;object-fit:contain}.brand span{font:600 1.34rem/.98 var(--serif);letter-spacing:-.015em}.brand small{display:block;font:600 .61rem/1.15 var(--sans);letter-spacing:.30em;margin-top:5px;color:#c8ae84}
