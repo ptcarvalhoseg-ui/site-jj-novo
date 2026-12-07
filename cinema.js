@@ -71,7 +71,7 @@ function resetExposures() {
 }
 
 function buildRoute() {
-  const large = mobile ? Math.min(width*1.02, 440) : Math.min(width*.51, height*.87, 860);
+  const large = mobile ? Math.min(width*.816, 352) : Math.min(width*.51, height*.87, 860);
   const small = mobile ? Math.min(width*.315, 148) : Math.min(width*.20, height*.32, 294);
   const at = (s, x, y, size) => ({s, x:x*width, y:y*height, size});
   route = [
