@@ -61,6 +61,7 @@ function openDetail(title,description,image,label){
 }
 all("[data-service]").forEach(b=>b.addEventListener("click",()=>openDetail(...services[b.dataset.service],null,"Soluções JJ")));
 all("[data-project]").forEach(b=>b.addEventListener("click",()=>openDetail(...projects[b.dataset.project],"Galeria de projetos")));
+one
 one(".dialog-close").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{
   if(e.target!==dialog)return;
@@ -72,7 +73,7 @@ const reviews=[
   ["Brener Bregua","Outubro","E o mais importante: sempre dá suporte a qualquer momento em caso de dúvidas com o equipamento","Ci9DQUlRQUNvZENodHljRjlvT2kxME1rdEJTazUyVkRCUVlYWkhTVEZOTjNoNVJGRRAB"],
   ["robson silva","Outubro","Serviço realizado conforme combinado, com atenção e compromisso. Fui atendido quando precisei e o preço foi justo. Recomendo!","Ci9DQUlRQUNvZENodHljRjlvT21NM1EwTXlZMHRTTjNGelpVMUVOSGRYV2tGRFdXYxAB"],
   ["Kamila Almeida","Setembro","Excelente atendimento e ótima instalação! Equipe atenciosa, serviço bem realizado e instalação das câmeras feita com muito cuidado e organização. Recomendo!","Ci9DQUlRQUNvZENodHljRjlvT2xwdlozY3dZVFZhUVc0M2FFSmlObDg0TFRWblZFRRAB"],
-  ["Giselda Mamedes","Setembro","Portoes Eletrônicos e cameras de segurança. Atendimento Vip. Parabéns!","Ci9DQUlRQUNvZENodHljRjlvT2xaZmRWRkVlbkJKV0RGbU1FNW9SWGRZV2xoUk1uYxAB"]
+  ["Giselda Mamedes","Setembro","Responsabilidade nos serviços ora solicitado, Principalmente quando se trata de emergência. Portões Eletrônicos e câmeras de segurança. Atendimento Vip. Parabéns!","Ci9DQUlRQUNvZENodHljRjlvT2xaZmRWRkVlbkJKV0RGbU1FNW9SWGRZV2xoUk1uYxAB"]
 ];
 let review=0;
 function showReview(step){
