@@ -10,7 +10,7 @@ button{border:0;background:none}img{display:block;max-width:100%}a:focus-visible
 .wrap,.nav-shell{width:min(87.5%,1420px);margin-inline:auto}
 .section{padding-block:clamp(75px,8.8vw,142px);position:relative;isolation:isolate}
 h1,h2,h3,p,figure,blockquote{margin:0}h1,h2,h3,blockquote{font-family:var(--serif);font-weight:500}h1,h2{line-height:.93;letter-spacing:-.049em;text-wrap:balance}
-h1{font-size:clamp(5rem,8.7vw,10rem)}h2{font-size:clamp(3.45rem,5.9vw,6.9rem)}em{font-family:var(--serif);font-weight:450;color:var(--gold)}
+h1{font-family:"Poppins",var(--serif);font-size:clamp(5rem,8.7vw,10rem)}h2{font-size:clamp(3.45rem,5.9vw,6.9rem)}em{font-family:var(--serif);font-weight:450;color:var(--gold)}
 .eyebrow,.photo-note,.project-caption small,.plan-top,figcaption{font:600 .75rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.13em}
 .eyebrow{display:flex;align-items:center;gap:13px;color:#e7c595;margin-bottom:24px}.eyebrow i{display:inline-block;width:30px;height:1px;background:#bd6860;box-shadow:6px 0 15px #ec363b66}
 .section h2+p,.hero-summary{max-width:46ch;line-height:1.68;color:var(--body)}.section h2+p{margin-top:23px}
