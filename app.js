@@ -61,4 +61,38 @@ function openDetail(title,description,image,label){
 }
 all("[data-service]").forEach(b=>b.addEventListener("click",()=>openDetail(...services[b.dataset.service],null,"Soluções JJ")));
 all("[data-project]").forEach(b=>b.addEventListener("click",()=>openDetail(...projects[b.dataset.project],"Galeria de projetos")));
-one
+one(".dialog-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+});
+const reviews=[
+  ["Thiago Alvarenga","Novembro","A instalação foi limpa e rápida, o portão foi configurado com uma abertura e velocidade segura, sem bater.","Ci9DQUlRQUNvZENodHljRjlvT25GTGRVaEtNR1pyYkdKclFubGxkalJJTkRrdE4zYxAB"],
+  ["Brener Bregua","Outubro","E o mais importante: sempre dá suporte a qualquer momento em caso de dúvidas com o equipamento","Ci9DQUlRQUNvZENodHljRjlvT2kxME1rdEJTazUyVkRCUVlYWkhTVEZOTjNoNVJGRRAB"],
+  ["robson silva","Outubro","Serviço realizado conforme combinado, com atenção e compromisso. Fui atendido quando precisei e o preço foi justo. Recomendo!","Ci9DQUlRQUNvZENodHljRjlvT21NM1EwTXlZMHRTTjNGelpVMUVOSGRYV2tGRFdXYxAB"],
+  ["Kamila Almeida","Setembro","Excelente atendimento e ótima instalação! Equipe atenciosa, serviço bem realizado e instalação das câmeras feita com muito cuidado e organização. Recomendo!","Ci9DQUlRQUNvZENodHljRjlvT2xwdlozY3dZVFZhUVc0M2FFSmlObDg0TFRWblZFRRAB"],
+  ["Giselda Mamedes","Setembro","Portoes Eletrônicos e cameras de segurança. Atendimento Vip. Parabéns!","Ci9DQUlRQUNvZENodHljRjlvT2xaZmRWRkVlbkJKV0RGbU1FNW9SWGRZV2xoUk1uYxAB"]
+];
+let review=0;
+function showReview(step){
+  review=(review+step+reviews.length)%reviews.length;
+  const [name,month,quote,id]=reviews[review];
+  one("#quote").textContent=quote;
+  const author=one("#review-author");author.textContent=name;
+  author.href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1s"+id+"!2m1!1s0x9985024ee0e071:0x2cda72fd2a9e31c9";
+  one("#review-date").textContent=month+" de 2026 · Google";one("#review-count").textContent=(review+1)+" / "+reviews.length;
+}
+showReview(0);
+one("#prev-review").addEventListener("click",()=>showReview(-1));
+one("#next-review").addEventListener("click",()=>showReview(1));
+one("#contact-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const d=new FormData(event.currentTarget);
+  const lines=["Olá, JJ! Gostaria de um orçamento.","Nome: "+d.get("nome").trim(),"Imóvel: "+d.get("imovel"),"Cidade: "+d.get("cidade"),"Serviço: "+d.get("servico")];
+  if(d.get("telefone").trim())lines.push("WhatsApp: "+d.get("telefone").trim());
+  if(d.get("necessidade").trim())lines.push("Necessidade: "+d.get("necessidade").trim());
+  window.open(wa(lines.join("\n")),"_blank","noopener,noreferrer");
+});
+import("./stories.js").then(module => module.initStories()).catch(error=>console.error("Cenas de rolagem",error));
+import("./cinema.js").catch(()=>{document.body.classList.remove("motion");});
