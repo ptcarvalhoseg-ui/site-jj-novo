@@ -71,19 +71,19 @@ function resetExposures() {
 }
 
 function buildRoute() {
-  const large = mobile ? Math.min(width*.50, 210) : Math.min(width*.39, height*.66, 610);
-  const small = mobile ? Math.min(width*.245, 112) : Math.min(width*.15, height*.24, 220);
+  const large = mobile ? Math.min(width*.6528, 281.6) : Math.min(width*.51, height*.87, 860);
+  const small = mobile ? Math.min(width*.315, 148) : Math.min(width*.20, height*.32, 294);
   const at = (s, x, y, size) => ({s, x:x*width, y:y*height, size});
   route = [
     at(0, mobile?.62:.755, mobile?Math.min(heroHeight*.255,235)/height:.48, large),
-    at(heroHeight*.11, mobile?.66:.775, mobile?.235:.47, large*.96),
-    at(heroHeight*.29, mobile?.82:.83, mobile?.20:.395, large*.62)
+    at(heroHeight*.15, mobile?.66:.775, mobile?.235:.47, large*.96),
+    at(heroHeight*.40, mobile?.82:.83, mobile?.20:.395, large*.62)
   ];
   const stations = mobile ? [[.90,.145],[.14,.24],[.92,.148],[.105,.17]]
     : [[.385,.22],[.84,.30],[.855,.235],[.195,.425]];
   sections.forEach((section, index) => {
     const top = documentTop(section), [x,y] = stations[index];
-    const arrival = Math.max(route.at(-1).s+1, top-height*.27);
+    const arrival = Math.max(route.at(-1).s+1, top-height*.34);
     route.push(at(arrival, x, y, small));
     if(index<2) {
       const travel=section.offsetHeight-height;
@@ -96,10 +96,10 @@ function buildRoute() {
   });
   const rect = anchor.getBoundingClientRect();
   dockX=rect.left; dockY=rect.top+scrollY;
-  const focalSize=mobile?Math.min(width*1.08,height*.68):Math.min(width*.62,height*.92,760);
+  const focalSize=mobile?Math.min(width*1.64,height*.95):Math.min(width*.92,height*1.45,1150);
   anchor.style.setProperty('--dock-size',focalSize+'px');
-  dockAt=Math.max(route.at(-1).s+2,dockY-height*.38);
-  const approach=dockAt-height*.29;
+  dockAt=Math.max(route.at(-1).s+2,dockY-height*.48);
+  const approach=dockAt-height*.38;
   if (approach>route.at(-1).s+1)
     route.push(at(approach,mobile?.32:.37,.42,mix(small,focalSize,.38)));
   route.push({s:dockAt,x:dockX,y:dockY-dockAt,size:focalSize});
